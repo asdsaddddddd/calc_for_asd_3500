@@ -1,5 +1,6 @@
 // ========== НАСТРОЙКИ ==========
 const USD_RATE = 85;
+const FUNPAY_COMMISSION_PERCENT = 10;
 
 // Наценка по региону
 const regionMarkup = {
@@ -125,7 +126,12 @@ function calculate() {
     return;
   }
 
-  resultDiv.innerHTML = '<div class="price">' + formatPrice(result.totalCost) + '</div>';
+  const totalWithCommission = result.totalCost * (1 + FUNPAY_COMMISSION_PERCENT / 100);
+  resultDiv.innerHTML =
+    '<div class="price-row">' +
+      '<div class="price">' + formatPrice(result.totalCost) + '</div>' +
+      '<div class="commission">(с комиссией - ' + formatPrice(totalWithCommission) + ')</div>' +
+    '</div>';
 }
 
 // ========== ПЕРЕКЛЮЧАТЕЛЬ ВАЛЮТЫ ==========
