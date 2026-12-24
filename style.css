@@ -210,6 +210,20 @@ select option { background: #0a0a0a; color: #e0e0e0; }
   transition: all 0.3s ease;
 }
 .result-box .placeholder { color: #555; font-size: 14px; }
+.result-box .price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px 12px;
+}
+.result-box .commission {
+  font-size: 14px;
+  font-weight: 700;
+  color: #9a9a9a;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
 .result-box .price {
   font-size: 34px;
   font-weight: 800;
